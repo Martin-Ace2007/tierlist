@@ -34,11 +34,27 @@ export default function Creator() {
     if (items.length < 2) return setError('Agrega al menos dos elementos.')
     setBusy(true)
     try {
-      const { data: id, error: e1 } = await supabase.rpc('crear_tierlist', { p_nombre: meta.nombre.trim(), p_descripcion: meta.descripcion.trim(), p_clave: meta.clave })
-      if (e1) throw e1
-      await createCategories(id, cats.map((c) => ({ ...c, nombre: c.nombre.trim() })))
-      await createElements(id, items)
-      nav(`/tierlist/${id}`)
+    	const { data: id, error: e1 } = await supabase.rpc('crear_tierlist', {
+  p_nombre: meta.nombre.trim(),
+  p_descripcion: meta.descripcion.trim(),
+  p_clave: meta.clave
+})
+
+if (e1) throw new Error('Error creando Tier List: ' + e1.message)
+
+try {
+  await createCategories(id, cats.map((c) => ({ ...c, nombre: c.nombre.trim() })))
+} catch (err) {
+  throw new Error('Error creando categorías: ' + err.message)
+}
+
+try {
+  await createElements(id, items)
+} catch (err) {
+  throw new Error('Error creando elementos: ' + err.message)
+}
+
+nav(`/tierlist/${id}`)
     } catch (err) { setError(err.message); setBusy(false) }
   }
 
