@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TTL: La forma de clasificar las cosas</string>
+    <string name="title_activity_main">TTL: La forma de clasificar las cosas</string>
+    <string name="package_name">com.TTL.TuTierList</string>
+    <string name="custom_url_scheme">com.TTL.TuTierList</string>
+</resources>
